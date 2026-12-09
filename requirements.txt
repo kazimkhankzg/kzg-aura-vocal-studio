@@ -1,0 +1,11 @@
+numpy>=1.24.0
+scipy>=1.11.0
+fastapi>=0.92.0
+uvicorn>=0.17.6
+python-multipart>=0.0.6
+pydantic>=1.10.0,<3.0.0
+# Optional enhanced AI noise reduction (install if desired):
+# noisereduce>=3.0.0
+# Optional Windows EXE packaging:
+# pyinstaller>=6.0.0
+# pywebview>=5.0.0
