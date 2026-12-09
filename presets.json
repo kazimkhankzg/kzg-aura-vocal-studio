@@ -1,0 +1,530 @@
+{
+  "naats": {
+    "id": "naats",
+    "name": "Naats",
+    "category": "Devotional Vocal",
+    "description": "Warm, emotional, crystal-clear & spacious vocal sound with elegant hall reverb and controlled echo.",
+    "is_builtin": true,
+    "params": {
+      "noise_reduction": {
+        "enabled": true,
+        "amount": 0.55,
+        "hum_removal": true,
+        "highpass_hz": 80
+      },
+      "voice_enhancement": {
+        "enabled": true,
+        "clarity": 0.6,
+        "warmth": 0.65,
+        "mud_cut": 0.4,
+        "harshness_control": 0.55
+      },
+      "eq": {
+        "enabled": true,
+        "bass_db": 2.0,
+        "mid_db": 1.0,
+        "treble_db": 1.5,
+        "presence_db": 2.5
+      },
+      "compressor": {
+        "enabled": true,
+        "threshold_db": -18.0,
+        "ratio": 2.6,
+        "attack_ms": 15.0,
+        "release_ms": 160.0,
+        "makeup_db": 2.5
+      },
+      "deesser": {
+        "enabled": true,
+        "amount": 0.5,
+        "frequency_hz": 6500
+      },
+      "saturation": {
+        "enabled": true,
+        "drive": 0.18
+      },
+      "echo": {
+        "enabled": true,
+        "type": "stereo",
+        "delay_ms": 260,
+        "feedback": 0.28,
+        "mix": 0.22
+      },
+      "delay": {
+        "enabled": false,
+        "mode": "stereo",
+        "delay_ms": 340,
+        "feedback": 0.2,
+        "tempo_sync": false,
+        "bpm": 90,
+        "division": "1/8",
+        "mix": 0.12
+      },
+      "reverb": {
+        "enabled": true,
+        "type": "hall",
+        "amount": 0.45,
+        "decay_s": 2.4,
+        "pre_delay_ms": 28.0,
+        "room_size": 0.72,
+        "damping": 0.55,
+        "mix": 0.34
+      },
+      "autotune": {
+        "enabled": false,
+        "mode": "natural",
+        "key": "C",
+        "scale": "chromatic",
+        "speed": 0.25,
+        "humanize": 0.65,
+        "formant_preserve": true
+      },
+      "mastering": {
+        "stereo_width": 1.28,
+        "target_lufs": -15.5,
+        "limiter_ceiling_db": -0.8,
+        "master_volume_db": 0.0
+      }
+    }
+  },
+  "nasheeds": {
+    "id": "nasheeds",
+    "name": "Nasheeds",
+    "category": "Modern Vocal",
+    "description": "Polished, forward modern Islamic vocal sound with warm low-mids, stereo reverb, and subtle delay.",
+    "is_builtin": true,
+    "params": {
+      "noise_reduction": {
+        "enabled": true,
+        "amount": 0.6,
+        "hum_removal": true,
+        "highpass_hz": 85
+      },
+      "voice_enhancement": {
+        "enabled": true,
+        "clarity": 0.7,
+        "warmth": 0.55,
+        "mud_cut": 0.45,
+        "harshness_control": 0.5
+      },
+      "eq": {
+        "enabled": true,
+        "bass_db": 1.5,
+        "mid_db": 1.5,
+        "treble_db": 2.5,
+        "presence_db": 3.0
+      },
+      "compressor": {
+        "enabled": true,
+        "threshold_db": -20.0,
+        "ratio": 3.5,
+        "attack_ms": 10.0,
+        "release_ms": 120.0,
+        "makeup_db": 3.5
+      },
+      "deesser": {
+        "enabled": true,
+        "amount": 0.55,
+        "frequency_hz": 6800
+      },
+      "saturation": {
+        "enabled": true,
+        "drive": 0.22
+      },
+      "echo": {
+        "enabled": false,
+        "type": "short",
+        "delay_ms": 180,
+        "feedback": 0.2,
+        "mix": 0.14
+      },
+      "delay": {
+        "enabled": true,
+        "mode": "stereo",
+        "delay_ms": 280,
+        "feedback": 0.24,
+        "tempo_sync": false,
+        "bpm": 105,
+        "division": "1/8",
+        "mix": 0.18
+      },
+      "reverb": {
+        "enabled": true,
+        "type": "vocal_studio",
+        "amount": 0.38,
+        "decay_s": 1.8,
+        "pre_delay_ms": 20.0,
+        "room_size": 0.6,
+        "damping": 0.45,
+        "mix": 0.28
+      },
+      "autotune": {
+        "enabled": false,
+        "mode": "natural",
+        "key": "C",
+        "scale": "major",
+        "speed": 0.4,
+        "humanize": 0.45,
+        "formant_preserve": true
+      },
+      "mastering": {
+        "stereo_width": 1.32,
+        "target_lufs": -14.0,
+        "limiter_ceiling_db": -0.6,
+        "master_volume_db": 0.0
+      }
+    }
+  },
+  "qawwali": {
+    "id": "qawwali",
+    "name": "Qawwali",
+    "category": "Traditional Powerful",
+    "description": "Rich, spacious & powerful traditional vocal sound with strong presence, hall reverb, and rhythmic delay.",
+    "is_builtin": true,
+    "params": {
+      "noise_reduction": {
+        "enabled": true,
+        "amount": 0.45,
+        "hum_removal": true,
+        "highpass_hz": 75
+      },
+      "voice_enhancement": {
+        "enabled": true,
+        "clarity": 0.65,
+        "warmth": 0.72,
+        "mud_cut": 0.35,
+        "harshness_control": 0.45
+      },
+      "eq": {
+        "enabled": true,
+        "bass_db": 2.5,
+        "mid_db": 2.0,
+        "treble_db": 2.0,
+        "presence_db": 3.5
+      },
+      "compressor": {
+        "enabled": true,
+        "threshold_db": -17.0,
+        "ratio": 3.2,
+        "attack_ms": 18.0,
+        "release_ms": 150.0,
+        "makeup_db": 3.0
+      },
+      "deesser": {
+        "enabled": true,
+        "amount": 0.45,
+        "frequency_hz": 6500
+      },
+      "saturation": {
+        "enabled": true,
+        "drive": 0.28
+      },
+      "echo": {
+        "enabled": true,
+        "type": "rhythmic",
+        "delay_ms": 240,
+        "feedback": 0.3,
+        "mix": 0.24
+      },
+      "delay": {
+        "enabled": true,
+        "mode": "ping_pong",
+        "delay_ms": 360,
+        "feedback": 0.26,
+        "tempo_sync": true,
+        "bpm": 110,
+        "division": "1/8",
+        "mix": 0.16
+      },
+      "reverb": {
+        "enabled": true,
+        "type": "hall",
+        "amount": 0.5,
+        "decay_s": 2.6,
+        "pre_delay_ms": 30.0,
+        "room_size": 0.78,
+        "damping": 0.5,
+        "mix": 0.36
+      },
+      "autotune": {
+        "enabled": false,
+        "mode": "natural",
+        "key": "C",
+        "scale": "chromatic",
+        "speed": 0.2,
+        "humanize": 0.7,
+        "formant_preserve": true
+      },
+      "mastering": {
+        "stereo_width": 1.35,
+        "target_lufs": -14.5,
+        "limiter_ceiling_db": -0.7,
+        "master_volume_db": 0.0
+      }
+    }
+  },
+  "ghazal": {
+    "id": "ghazal",
+    "name": "Ghazal",
+    "category": "Intimate Expressive",
+    "description": "Soft, intimate, emotionally expressive vocal sound with gentle compression and subtle plate reverb.",
+    "is_builtin": true,
+    "params": {
+      "noise_reduction": {
+        "enabled": true,
+        "amount": 0.55,
+        "hum_removal": true,
+        "highpass_hz": 80
+      },
+      "voice_enhancement": {
+        "enabled": true,
+        "clarity": 0.55,
+        "warmth": 0.75,
+        "mud_cut": 0.3,
+        "harshness_control": 0.6
+      },
+      "eq": {
+        "enabled": true,
+        "bass_db": 2.0,
+        "mid_db": 0.5,
+        "treble_db": 1.0,
+        "presence_db": 2.0
+      },
+      "compressor": {
+        "enabled": true,
+        "threshold_db": -16.0,
+        "ratio": 2.2,
+        "attack_ms": 20.0,
+        "release_ms": 180.0,
+        "makeup_db": 2.0
+      },
+      "deesser": {
+        "enabled": true,
+        "amount": 0.55,
+        "frequency_hz": 6200
+      },
+      "saturation": {
+        "enabled": true,
+        "drive": 0.15
+      },
+      "echo": {
+        "enabled": true,
+        "type": "slapback",
+        "delay_ms": 115,
+        "feedback": 0.15,
+        "mix": 0.1
+      },
+      "delay": {
+        "enabled": false,
+        "mode": "mono",
+        "delay_ms": 250,
+        "feedback": 0.15,
+        "tempo_sync": false,
+        "bpm": 80,
+        "division": "1/4",
+        "mix": 0.08
+      },
+      "reverb": {
+        "enabled": true,
+        "type": "plate",
+        "amount": 0.32,
+        "decay_s": 1.6,
+        "pre_delay_ms": 18.0,
+        "room_size": 0.52,
+        "damping": 0.6,
+        "mix": 0.24
+      },
+      "autotune": {
+        "enabled": false,
+        "mode": "natural",
+        "key": "C",
+        "scale": "chromatic",
+        "speed": 0.2,
+        "humanize": 0.75,
+        "formant_preserve": true
+      },
+      "mastering": {
+        "stereo_width": 1.18,
+        "target_lufs": -16.5,
+        "limiter_ceiling_db": -1.0,
+        "master_volume_db": 0.0
+      }
+    }
+  },
+  "podcast": {
+    "id": "podcast",
+    "name": "Podcast",
+    "category": "Broadcast Spoken",
+    "description": "Broadcast-quality dry, clean spoken voice with strong noise removal, crisp clarity, and consistent loudness.",
+    "is_builtin": true,
+    "params": {
+      "noise_reduction": {
+        "enabled": true,
+        "amount": 0.78,
+        "hum_removal": true,
+        "highpass_hz": 95
+      },
+      "voice_enhancement": {
+        "enabled": true,
+        "clarity": 0.75,
+        "warmth": 0.5,
+        "mud_cut": 0.55,
+        "harshness_control": 0.55
+      },
+      "eq": {
+        "enabled": true,
+        "bass_db": 1.5,
+        "mid_db": 1.5,
+        "treble_db": 2.0,
+        "presence_db": 3.0
+      },
+      "compressor": {
+        "enabled": true,
+        "threshold_db": -22.0,
+        "ratio": 4.2,
+        "attack_ms": 6.0,
+        "release_ms": 95.0,
+        "makeup_db": 4.5
+      },
+      "deesser": {
+        "enabled": true,
+        "amount": 0.65,
+        "frequency_hz": 6800
+      },
+      "saturation": {
+        "enabled": true,
+        "drive": 0.1
+      },
+      "echo": {
+        "enabled": false,
+        "type": "short",
+        "delay_ms": 120,
+        "feedback": 0.1,
+        "mix": 0.0
+      },
+      "delay": {
+        "enabled": false,
+        "mode": "mono",
+        "delay_ms": 200,
+        "feedback": 0.1,
+        "tempo_sync": false,
+        "bpm": 100,
+        "division": "1/8",
+        "mix": 0.0
+      },
+      "reverb": {
+        "enabled": true,
+        "type": "small_room",
+        "amount": 0.08,
+        "decay_s": 0.45,
+        "pre_delay_ms": 5.0,
+        "room_size": 0.2,
+        "damping": 0.75,
+        "mix": 0.06
+      },
+      "autotune": {
+        "enabled": false,
+        "mode": "natural",
+        "key": "C",
+        "scale": "chromatic",
+        "speed": 0.0,
+        "humanize": 1.0,
+        "formant_preserve": true
+      },
+      "mastering": {
+        "stereo_width": 1.0,
+        "target_lufs": -16.0,
+        "limiter_ceiling_db": -1.0,
+        "master_volume_db": 0.0
+      }
+    }
+  },
+  "youtube": {
+    "id": "youtube",
+    "name": "YouTube Video",
+    "category": "Content Creator",
+    "description": "Crisp, engaging content creator voice with noise removal, strong intelligibility, and controlled loudness.",
+    "is_builtin": true,
+    "params": {
+      "noise_reduction": {
+        "enabled": true,
+        "amount": 0.72,
+        "hum_removal": true,
+        "highpass_hz": 90
+      },
+      "voice_enhancement": {
+        "enabled": true,
+        "clarity": 0.8,
+        "warmth": 0.48,
+        "mud_cut": 0.5,
+        "harshness_control": 0.5
+      },
+      "eq": {
+        "enabled": true,
+        "bass_db": 1.0,
+        "mid_db": 2.0,
+        "treble_db": 3.0,
+        "presence_db": 3.5
+      },
+      "compressor": {
+        "enabled": true,
+        "threshold_db": -21.0,
+        "ratio": 3.8,
+        "attack_ms": 8.0,
+        "release_ms": 100.0,
+        "makeup_db": 4.0
+      },
+      "deesser": {
+        "enabled": true,
+        "amount": 0.6,
+        "frequency_hz": 7000
+      },
+      "saturation": {
+        "enabled": true,
+        "drive": 0.14
+      },
+      "echo": {
+        "enabled": false,
+        "type": "short",
+        "delay_ms": 120,
+        "feedback": 0.1,
+        "mix": 0.0
+      },
+      "delay": {
+        "enabled": false,
+        "mode": "mono",
+        "delay_ms": 200,
+        "feedback": 0.1,
+        "tempo_sync": false,
+        "bpm": 100,
+        "division": "1/8",
+        "mix": 0.0
+      },
+      "reverb": {
+        "enabled": true,
+        "type": "small_room",
+        "amount": 0.1,
+        "decay_s": 0.5,
+        "pre_delay_ms": 6.0,
+        "room_size": 0.22,
+        "damping": 0.7,
+        "mix": 0.08
+      },
+      "autotune": {
+        "enabled": false,
+        "mode": "natural",
+        "key": "C",
+        "scale": "chromatic",
+        "speed": 0.0,
+        "humanize": 1.0,
+        "formant_preserve": true
+      },
+      "mastering": {
+        "stereo_width": 1.05,
+        "target_lufs": -14.0,
+        "limiter_ceiling_db": -0.8,
+        "master_volume_db": 0.0
+      }
+    }
+  }
+}

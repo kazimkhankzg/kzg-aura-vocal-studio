@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Studio — AI Audio Enhancement & Vocal Effects</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top DAW Header -->
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div>
+          <h1>AURA VOCAL STUDIO</h1>
+          <span class="subtitle">AI Audio Enhancement, Reference Matching & Mastering</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="mode-switch" role="group" aria-label="Studio Mode">
+          <button id="btnSimpleMode" class="mode-btn active">Simple Mode</button>
+          <button id="btnAdvancedMode" class="mode-btn">Advanced Mixer</button>
+        </div>
+        <div class="status-pill" id="studioStatus">Ready</div>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- LEFT COLUMN: Reference Analyzer & Raw Input -->
+      <aside class="left-panel">
+        <!-- Reference Audio Card -->
+        <section class="panel glass">
+          <div class="panel-header">
+            <h2>1. Reference Voice <span class="badge optional">Optional</span></h2>
+            <div class="mini-actions">
+              <button id="btnReplaceRef" class="btn-xs" title="Replace Reference">Replace</button>
+              <button id="btnResetRef" class="btn-xs" title="Reset Reference Profile">Reset</button>
+            </div>
+          </div>
+
+          <label class="dropzone" id="refDropzone">
+            <input type="file" id="refFileInput" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" hidden />
+            <div class="dz-icon">🎙️</div>
+            <div class="dz-text" id="refFileName">Drop Reference Clip (WAV / MP3)</div>
+            <div class="dz-sub" id="refMeta">Analyzes EQ, reverb, echo, width & dynamics</div>
+          </label>
+
+          <div class="btn-row">
+            <button id="btnAnalyzeRef" class="btn secondary" disabled>Analyze Reference</button>
+            <button id="btnSaveProfile" class="btn ghost" disabled>Save Profile</button>
+          </div>
+
+          <div class="profile-loader">
+            <select id="savedProfilesSelect" class="select-input">
+              <option value="">-- Saved Reference Profiles --</option>
+            </select>
+            <button id="btnApplyProfile" class="btn-xs accent" disabled>Apply</button>
+          </div>
+
+          <!-- Analysis Metrics -->
+          <div id="refAnalysisBox" class="analysis-box hidden">
+            <div class="metrics-grid" id="refMetricsGrid"></div>
+            <div class="analysis-note" id="refAnalysisNote"></div>
+          </div>
+        </section>
+
+        <!-- Raw Audio Card -->
+        <section class="panel glass">
+          <div class="panel-header">
+            <h2>2. Raw Voice Recording</h2>
+            <button id="btnDownloadRaw" class="btn-xs hidden">Download Original</button>
+          </div>
+
+          <label class="dropzone" id="rawDropzone">
+            <input type="file" id="rawFileInput" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" hidden />
+            <div class="dz-icon">🎤</div>
+            <div class="dz-text" id="rawFileName">Drop Raw Recording (WAV / MP3)</div>
+            <div class="dz-sub" id="rawMeta">Unprocessed vocal track</div>
+          </label>
+        </section>
+
+        <!-- Export Card -->
+        <section class="panel glass" id="exportPanel">
+          <div class="panel-header">
+            <h2>5. Export & Download</h2>
+            <span class="badge ready hidden" id="exportReadyBadge">Ready</span>
+          </div>
+          <div class="export-grid">
+            <label>Format
+              <select id="expFormat" class="select-input">
+                <option value="wav">WAV (Lossless)</option>
+                <option value="mp3">MP3 (320 kbps)</option>
+              </select>
+            </label>
+            <label>Bit Depth
+              <select id="expBitDepth" class="select-input">
+                <option value="24" selected>24-bit PCM</option>
+                <option value="16">16-bit PCM</option>
+                <option value="32f">32-bit Float</option>
+              </select>
+            </label>
+            <label>Sample Rate
+              <select id="expSampleRate" class="select-input">
+                <option value="original" selected>Original</option>
+                <option value="44100">44.1 kHz</option>
+                <option value="48000">48 kHz</option>
+              </select>
+            </label>
+            <label>Channels
+              <select id="expChannels" class="select-input">
+                <option value="stereo" selected>Stereo</option>
+                <option value="mono">Mono</option>
+              </select>
+            </label>
+          </div>
+          <button id="btnExportAudio" class="btn primary full" disabled>Download Processed Audio</button>
+        </section>
+      </aside>
+
+      <!-- MAIN WORKSPACE: Presets, Transport, Before/After Player & Advanced Mixer -->
+      <section class="main-panel">
+        <!-- Presets & Process Bar -->
+        <section class="panel glass">
+          <div class="panel-header">
+            <h2>3. Vocal Preset & Processing</h2>
+            <div class="preset-crud">
+              <button id="btnSavePreset" class="btn-xs">Save Custom</button>
+              <button id="btnDupPreset" class="btn-xs">Duplicate</button>
+              <button id="btnRenamePreset" class="btn-xs">Rename</button>
+              <button id="btnDelPreset" class="btn-xs danger">Delete</button>
+              <button id="btnResetPreset" class="btn-xs">Reset Default</button>
+            </div>
+          </div>
+
+          <div class="presets-grid" id="presetsGrid"></div>
+
+          <div class="process-bar">
+            <div class="intensity-wrap">
+              <div class="slider-label">
+                <span>Processing Intensity</span>
+                <strong id="intensityVal">75%</strong>
+              </div>
+              <input type="range" id="intensitySlider" min="10" max="100" value="75" />
+            </div>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="autoModeToggle" checked />
+              <span>Auto-Adapt to Recording</span>
+            </label>
+
+            <button id="btnProcessAudio" class="btn cta" disabled>PROCESS AUDIO</button>
+          </div>
+
+          <!-- Real Progress Indicator -->
+          <div id="progressContainer" class="progress-wrap hidden">
+            <div class="progress-top">
+              <span id="progressStage">Initializing...</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Before & After Comparison Player -->
+        <section class="panel glass player-panel">
+          <div class="panel-header">
+            <h2>4. Before & After Comparison Player</h2>
+            <div class="ab-toggle" role="group" aria-label="A/B Comparison">
+              <button id="btnModeA" class="ab-btn active">A · Original</button>
+              <button id="btnModeB" class="ab-btn" disabled>B · Processed</button>
+            </div>
+          </div>
+
+          <div class="waveforms-stack">
+            <div class="wave-row">
+              <span class="wave-tag orig">ORIGINAL</span>
+              <canvas id="waveOrigCanvas" width="900" height="68"></canvas>
+            </div>
+            <div class="wave-row">
+              <span class="wave-tag proc">PROCESSED</span>
+              <canvas id="waveProcCanvas" width="900" height="68"></canvas>
+            </div>
+          </div>
+
+          <div class="transport-bar">
+            <button id="btnPlayPause" class="btn-play" disabled>▶ Play</button>
+            <span class="time-readout" id="timeReadout">0:00 / 0:00</span>
+            <input type="range" id="seekBar" min="0" max="1000" value="0" class="seek-bar" disabled />
+            <label class="loop-toggle">
+              <input type="checkbox" id="loopToggle" />
+              <span>Loop</span>
+            </label>
+            <div class="vol-wrap">
+              <span>🔊</span>
+              <input type="range" id="volumeSlider" min="0" max="100" value="90" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Advanced Manual Mixer Rack -->
+        <section class="panel glass hidden" id="advancedMixerPanel">
+          <div class="panel-header">
+            <h2>Advanced DSP Mixer & Effects Rack</h2>
+            <button id="btnResetAllMixer" class="btn-xs">Reset All Controls</button>
+          </div>
+          <div class="mixer-grid" id="mixerGrid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
