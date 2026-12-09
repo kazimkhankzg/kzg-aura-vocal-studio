@@ -13,6 +13,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Organize folders if uploaded flat
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "backend\main.py") -and (Test-Path "main.py")) {
+            New-Item -ItemType Directory -Force -Path backend, frontend, data | Out-Null
+            Move-Item -Force __init__.py, analyzer.py, audio_io.py, dsp_engine.py, main.py, presets.py -Destination backend\
+            Move-Item -Force index.html, styles.css, app.js -Destination frontend\
+            if (Test-Path "presets.json") { Move-Item -Force presets.json -Destination data\ }
+          }
+
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
@@ -24,7 +34,7 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller pywebview
 
-     - name: Download FFmpeg & FFprobe (Windows x64)
+      - name: Download FFmpeg & FFprobe (Windows x64)
         shell: pwsh
         run: |
           $url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip"
@@ -34,6 +44,7 @@ jobs:
           Copy-Item "$($binDir.FullName)\bin\ffmpeg.exe" -Destination .
           Copy-Item "$($binDir.FullName)\bin\ffprobe.exe" -Destination .
           Remove-Item ffmpeg.zip, ffmpeg_tmp -Recurse -Force
+
       - name: Build Windows EXE with PyInstaller
         run: |
           python build_windows_exe.py
